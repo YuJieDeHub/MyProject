@@ -1,0 +1,126 @@
+<meta charset="utf-8"><style>body{margin:0;background:#edf0f4;color:#22324a;font:14px system-ui}main{padding:16px}canvas{width:100%;height:350px;object-fit:contain;touch-action:none;cursor:grab}button,select{border:none;border-radius:10px;padding:10px 13px;background:white;color:#172639;font:inherit}button{background:#195b52;color:white;cursor:pointer}div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}p{color:#475a70}textarea{width:100%;height:110px}summary{cursor:pointer}</style>
+<main><div><b>米奇手套杯托</b><span>拓竹 A1 · 单件</span></div><canvas id="view" width="760" height="760"></canvas><div><label>杯槽 <select id="size"><option>80</option><option selected>88</option><option>94</option></select> mm</label><button id="save">导出 STL</button></div><p id="info">正在计算曲面…</p><details><summary>本地生成方式</summary><p>若页面无法下载，将下方代码保存为 cup.cjs，在文件所在目录执行 node cup.cjs 即可生成 STL。</p><textarea readonly id="code" onclick="this.select()"></textarea></details></main>
+<script>
+function glove(D=88,h=0.65){
+ const {min,max,sqrt,cos,sin,PI}=Math
+ const blend=(a,b,k)=>min(a,b)-max(k-Math.abs(a-b),0)**2/(4*k)
+ const fingers=[[40,60,15,8],[81,74,16,3],[122,65,16,-1],[-38,50,18,-14]].map(([angle,H,w,l])=>{
+  let path=[[l,35,17,1.2],[l*.65,49,24,1.1],[l*.35,58,H*.62,1],[0,61,H*.85,.98],[-l*.25,58,H,1]].map(([a,d,z,r])=>{
+   a=(a+angle)*PI/180;return [cos(a)*d,sin(a)*d,z,r*w]})
+  return path.slice(1).map((p,i)=>[...path[i],...p.map((v,j)=>v-path[i][j])])
+ })
+ function field(x,y,z){
+  let r=sqrt(x*x+y*y)
+  let a=24*(sqrt((x/61)**2+(y/56)**2+((z-15)/24)**2)-1)
+  a=blend(a,23*(sqrt(((x+9)/52)**2+((y+31)/36)**2+((z-21)/23)**2)-1),11)
+  a=blend(a,20*(sqrt((x/43)**2+((y+52)/27)**2+((z-15)/20)**2)-1),9)
+  let cuff=sqrt((sqrt((x/1.18)**2+((z-10)/.72)**2)-31)**2+(y+66)**2)-11
+  a=blend(a,cuff,5)
+  for(let f of fingers){
+   let b=200
+   for(let [u,v,w,R,i,j,k,s] of f){
+    let X=x-u,Y=y-v,Z=z-w,t=min(1,max(0,(X*i+Y*j+Z*k)/(i*i+j*j+k*k)))
+    b=min(b,sqrt((X-i*t)**2+(Y-j*t)**2+(Z-k*t)**2)-R-s*t)
+   }
+   a=blend(a,b,8)
+  }
+  let cut=-blend(26-z,D/2+.07*(z-26)-r,2)
+  return max(-z,-blend(-a,cut,3))
+ }
+ let N=Math.ceil(180/h),M=N*N,A=new Float32Array(M*Math.ceil(110/h)),B=new Int32Array(A.length)
+ let V=[],F=[],steps=[1,N,M],edges=[]
+ for(let d of steps)for(let i of [0,1,N,N+1,M,M+1,M+N,M+N+1])if(!(Math.floor(i/d)%N%2))edges.push([i,i+d,d])
+ for(let i=0;i<A.length;i++){
+  let v=A[i]=field(i%N*h-90.11,Math.floor(i/N)%N*h-90.17,Math.floor(i/M)*h-3.19)
+  let n=Math.min(N-1-i%N,Math.floor(Math.abs(v)/(2.5*h))-1)
+  if(n>0){A.fill(v,i+1,i+n+1);i+=n}
+ }
+ let changed=true
+ while(changed){
+  changed=false
+  for(let i=0;i<A.length-M-N-1;i++){
+   let s=A[i]<0
+   if((A[i+1]<0)==s&&(A[i+N]<0)==s&&(A[i+M]<0)==s)continue
+   for(let j=0;j<3;j++){
+    let b=steps[j],c=steps[(j+1)%3]
+    if((A[i+b]<0)!=s&&(A[i+c]<0)!=s&&(A[i+b+c]<0)==s){
+     let u=s?i+b:i,v=s?i+c:i+b+c
+     A[A[u]<A[v]?u:v]=-.05*h;changed=true;break
+    }
+   }
+  }
+ }
+ for(let i=0;i<A.length-M-N-1;i++){
+  let s=A[i]<0
+  if((A[i+1]<0)==s&&(A[i+N]<0)==s&&(A[i+N+1]<0)==s&&(A[i+M]<0)==s&&(A[i+M+1]<0)==s&&(A[i+M+N]<0)==s&&(A[i+M+N+1]<0)==s)continue
+  let x=0,y=0,z=0,n=0
+  for(let [p,q,d] of edges){
+   let a=A[i+p],b=A[i+q];if((a<0)==(b<0))continue
+   let t=a/(a-b);n++
+   x+=p%N+(d==1?t:0);y+=Math.floor(p/N)%N+(d==N?t:0);z+=Math.floor(p/M)+(d==M?t:0)
+  }
+  let u=B[i]=V.length
+  V.push([(i%N+x/n)*h-90.11,(Math.floor(i/N)%N+y/n)*h-90.17,Math.max(0,(Math.floor(i/M)+z/n)*h-3.19)])
+  for(let j=0;j<3;j++)if((A[i+steps[j]]<0)!=s){
+   let b=steps[(j+1)%3],c=steps[(j+2)%3],v=B[i-b],w=B[i-b-c],t=B[i-c]
+   if(!s)[v,t]=[t,v]
+   F.push([u,v,w],[u,w,t])
+  }
+ }
+ return {V,F}
+}
+function encode({V,F}){
+ let buf=new ArrayBuffer(84+50*F.length),b=new DataView(buf),o=84
+ b.setUint32(80,F.length,true)
+ for(let [i,j,k] of F){
+  let a=V[i],c=V[j],d=V[k],x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2],u=d[0]-a[0],v=d[1]-a[1],w=d[2]-a[2]
+  let X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u,L=Math.hypot(X,Y,Z)
+  if(!L)throw Error("存在退化面")
+  for(let t of [X/L,Y/L,Z/L,...a,...c,...d]){b.setFloat32(o,t,true);o+=4}
+  o+=2
+ }
+ return buf
+}
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),sel=document.querySelector('select'),msg=document.querySelector('p')
+let mesh,yaw=.68,pitch=.64
+function draw(){
+ let {V,F}=mesh,S=760,C=Math.cos(yaw),T=Math.sin(yaw),A=Math.cos(pitch),B=Math.sin(pitch)
+ let pts=V.map(([x,y,z])=>{let u=T*x+C*y;return [380+4*(C*x-T*y),380-4*(B*u+A*(z-35)),4*(B*(z-35)-A*u)]})
+ let depth=new Float32Array(S*S).fill(-999),im=ctx.createImageData(S,S)
+ for(let [i,j,k] of F){
+  let [x,y,z]=pts[i],[a,b,c]=pts[j],[d,e,f]=pts[k]
+  let x0=Math.ceil(Math.min(x,a,d)),x1=Math.max(x,a,d),y0=Math.ceil(Math.min(y,b,e)),y1=Math.max(y,b,e)
+  a-=x;b-=y;c-=z;d-=x;e-=y;f-=z
+  let det=a*e-b*d;if(det>=0)continue
+  for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
+   let m=((X-x)*e-(Y-y)*d)/det,n=((Y-y)*a-(X-x)*b)/det
+   if(m>=0&&n>=0&&m+n<=1){let p=Y*S+X;depth[p]=Math.max(depth[p],z+m*c+n*f)}
+  }
+ }
+ for(let p=0;p<depth.length;p++){
+  let z=depth[p];if(z<-900)continue
+  let x=(depth[p+2]-depth[p-2])/4,y=(depth[p+2*S]-depth[p-2*S])/4
+  let light=(.38*x+.71*y+.59)/Math.hypot(1,x,y),oc=0
+  for(let t of [10,-10,10*S,-10*S,21,-21,21*S,-21*S])oc+=Math.min(1,Math.max(0,(depth[p+t]-10-z)/38))
+  let w=173+82*light-oc*7
+  im.data.set([w,w+3,w+7,255],p*4)
+ }
+ ctx.putImageData(im,0,0)
+}
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.01;pitch=Math.max(-1.57,Math.min(1.57,pitch+e.movementY*.01));draw()}}
+function refresh(){
+ mesh=glove(+sel.value,1.65);draw()
+ document.querySelector('textarea').value=glove.toString()+'\n'+encode.toString()+'\nrequire("fs").writeFileSync("MickeyCup-'+sel.value+'.stl", Buffer.from(encode(glove('+sel.value+'))))'
+ msg.textContent='拖动旋转 · '+[0,1,2].map(j=>{let a=mesh.V.map(p=>p[j]);return Math.round(Math.max(...a)-Math.min(...a))}).join(' × ')+' mm（约）'
+}
+sel.onchange=refresh;refresh()
+document.querySelector('button').onclick=function(){
+ this.disabled=true;msg.textContent='正在生成高精度模型…'
+ setTimeout(()=>{try{
+ let file=encode(glove(+sel.value)),a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([file],{type:'application/octet-stream'}));a.download='MickeyCup-'+sel.value+'.stl';document.body.append(a);a.click();a.remove()
+ msg.textContent='STL 已生成 · '+(file.byteLength/1e6).toFixed(1)+' MB。未开始下载时可使用下方代码。'
+ }catch(e){msg.textContent=e.message}finally{this.disabled=false}},80)
+}
+</script>
