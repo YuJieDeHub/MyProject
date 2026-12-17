@@ -1,0 +1,2 @@
+units("mm")
+Item = box(52,54,5,at=(0,-40,2.5)) | bevel(vertical,5,segs=4) | add(box(46,10,53,at=(0,-40,30))) | cut(cyl(2.3,8,at=(0,-59,2.5))) | add(box(5,32,7,at=(-16,-40,7.5))) | add(box(5,32,7,at=(16,-40,7.5))) | cut(cyl(2.3,8,at=(0,-21,2.5))) | add(box(5,32,7,at=(-16,-40,7.5))) | add(box(5,32,7,at=(16,-40,7.5))) | cut(box(29,15,28,at=(0,-40,31)) | bevel(vertical,3,segs=4)) | align_z0(0)
