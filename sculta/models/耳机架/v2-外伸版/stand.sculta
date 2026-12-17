@@ -1,0 +1,30 @@
+units("mm")
+# Local X points out of the shelf. Y is up, Z runs along rail.
+jaw = 12.9
+half = 38
+# Move the entire saddle and its front lip together.
+center = 90
+_body = extrude2d([
+ (-jaw,26),(jaw,26),(jaw,-16),(14,-22),(17,-28),(22,-33),
+ (29,-37),(38,-40),(center-32,-42),(center+24,-42),
+ (center+29,-41),(center+32,-38),(center+34,-33),(center+34,-17),
+ (center+33,-15),(center+31,-14),(center+29,-14),(center+27,-15),
+ (center+26,-17),(center+26,-27),(center+25,-29),(center+23,-30),
+ (center-23,-30),(center-25,-29),(center-26,-27),(center-26,-17),
+ (center-27,-15),(center-29,-14),(center-33,-14),
+ (31,-7),(26,-4),(23,0),(21,6),
+ (21,38),(20,39),(16,39),(15,38),(15,34),
+ (-15,34),(-15,38),(-16,39),(-20,39),(-21,38),
+ (-21,-1),(-19,-3),(-14,-3),(-jaw,-2)
+ ],-half,half)
+# End fences
+_tray = _body | add(box(34,6,4),at=[(0,36,36),(0,36,-36)])
+# Pinch access on both long edges
+# Recess under the long edges leaves a central 16 mm support.
+_grip = extrude2d([(-22,40),(-12,30),(12,30),(22,40)],-8,8) | rot(0,-90,0)
+_top = _tray | cut(_grip,at=[(-16,0,0),(16,0,0)])
+
+# Curved seat R~116 mm
+_pad = extrude2d([(-37,-34),(37,-34),(37,-30.4),(32,-28.7),(28,-27.6),(24,-26.6),(20,-25.8),(16,-25.15),(12,-24.65),(8,-24.28),(4,-24.07),(0,-24),(-4,-24.07),(-8,-24.28),(-12,-24.65),(-16,-25.15),(-20,-25.8),(-24,-26.6),(-28,-27.6),(-32,-28.7),(-37,-30.4)],-28,28) | rot(0,-90,0) | move(center,0,0)
+_part = _top | add(_pad)
+stand = _part | rot(90,0,0) | mat("Ocean",color=(0.12,0.47,0.51))

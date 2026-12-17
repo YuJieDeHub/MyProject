@@ -1,0 +1,23 @@
+# Wireless mouse envelope 116.6 x 62.15 x 38.2 mm, tail first
+_mouse = loft([
+ (5,[(7*cos(2*pi*i/48),-9-5-5*sin(2*pi*i/48)) for i in range(48)]),
+ (8,[(17*cos(2*pi*i/48),-9-10-10*sin(2*pi*i/48)) for i in range(48)]),
+ (14,[(26*cos(2*pi*i/48),-9-14-14*sin(2*pi*i/48)) for i in range(48)]),
+ (26,[(32*cos(2*pi*i/48),-9-18-18*sin(2*pi*i/48)) for i in range(48)]),
+ (42,[(34*cos(2*pi*i/48),-9-21-21*sin(2*pi*i/48)) for i in range(48)]),
+ (55,[(33*cos(2*pi*i/48),-9-20.8-20.8*sin(2*pi*i/48)) for i in range(48)]),
+ (70,[(31*cos(2*pi*i/48),-9-19.5-19.5*sin(2*pi*i/48)) for i in range(48)]),
+ (86,[(30*cos(2*pi*i/48),-9-17-17*sin(2*pi*i/48)) for i in range(48)]),
+ (104,[(31*cos(2*pi*i/48),-9-14-14*sin(2*pi*i/48)) for i in range(48)]),
+ (116,[(30*cos(2*pi*i/48),-9-12-12*sin(2*pi*i/48)) for i in range(48)]),
+ (122,[(26*cos(2*pi*i/48),-9-10-10*sin(2*pi*i/48)) for i in range(48)]),
+ (125,[(17*cos(2*pi*i/48),-9-7-7*sin(2*pi*i/48)) for i in range(48)])
+])
+_raw = _mouse | cut(box(1.2,35,42),at=[(0,-42,108)]) | mat("Graphite",color=(0.22,0.26,0.31))
+_roller = cyl(8,6,axis=x,segs=40) | move(0,-34,98) | color(0.84,0.47,0.19)
+mouse = _raw | move(0,9,-5) | scale(62.15/68,38.2/42,116.6/120) | move(0,-8.4,5.02)
+wheel = _roller | move(0,9,-5) | scale(62.15/68,38.2/42,116.6/120) | move(0,-8.4,5.02)
+clearance(rack,mouse)
+clearance(rack,wheel)
+
+

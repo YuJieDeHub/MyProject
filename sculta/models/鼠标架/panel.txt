@@ -1,0 +1,5 @@
+# Pin centre drops by (3 - 1.8 + 0.8) mm
+drop = 2
+_panel = box(168,178,thick) | bevel(vertical,8,5) | rot(90,0,0) | move(0,thick/2,61+drop)
+panel = _panel | cut(cyl(3,thick+4,axis=y,segs=48),at=[(i*pitch,thick/2,61+drop+j*pitch) for (i,j) in [(-2,-2),(-1,-2),(0,-2),(1,-2),(2,-2),(-2,-1),(-1,-1),(0,-1),(1,-1),(2,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(-2,1),(-1,1),(0,1),(1,1),(2,1),(-2,2),(-1,2),(0,2),(1,2),(2,2)]]) | color(0.59,0.68,0.71)
+clearance(rack,panel)

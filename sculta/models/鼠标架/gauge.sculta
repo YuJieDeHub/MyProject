@@ -1,0 +1,13 @@
+units("mm")
+# Dimensions in mm. Front is -Y. Board starts at Y=0.
+thick = 2
+pitch = 32
+gap = thick+0.45
+w = 70
+depth = 45
+# 5.3 mm mushroom buttons. Neck centre is 0.8 mm above head centre.
+_neck = cyl(1.8,gap+2,axis=y,segs=48) | move(0,gap/2,0.8)
+_head = cyl(2.65,2.6,axis=y,segs=48) | move(0,gap+1.3,0)
+_pin = _neck | add(_head)
+_body = box(76,5,14,z0=0) | move(0,-2.5,0)
+coupon = _body | add(_pin,at=[(-pitch,0,7),(pitch,0,7)])

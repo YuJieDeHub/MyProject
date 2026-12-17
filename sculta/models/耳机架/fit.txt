@@ -1,0 +1,18 @@
+# Reference only. Rail underside is Z=1. Outer face X=12.5.
+rail = box(25,274,25,z0=1) | mat("Rail",color=(0.61,0.68,0.74))
+shelf = box(105,274,16,z0=-105,at=(-40,0,0)) | mat("Shelf",color=(0.76,0.65,0.49))
+receiver = box(25,65,12,z0=34.01) | bevel(vertical,2,4) | mat("Sample",color=(0.95,0.58,0.19))
+# Headphones: 40 mm band, 120 mm deep cups
+dx = 0
+lift = 0
+band = extrude2d([(-102,-153),(-102,-103),(-99,-79),(-90,-54),(-76,-34),(-58,-20),(-40,-12),(-20,-7),(0,-5),(20,-7),(40,-12),(58,-20),(76,-34),(90,-54),(99,-79),(102,-103),(102,-153),(86,-153),(86,-103),(83,-82),(75,-62),(63,-46),(48,-33),(36,-29),(24,-26),(12,-24),(0,-24),(-12,-24),(-24,-26),(-36,-29),(-48,-33),(-63,-46),(-75,-62),(-83,-82),(-86,-103),(-86,-153)],-20,20) | rot(90,0,0) | rot(0,0,90) | move(center+dx,0,lift) | color(0.19,0.22,0.26)
+_cup = box(120,52,120) | bevel(vertical,18,5) | bevel(top_rim,8,3) | bevel(bottom_rim,8,3)
+left = _cup | move(center+dx,80,-173+lift) | color(0.24,0.28,0.33)
+right = _cup | move(center+dx,-80,-173+lift) | color(0.24,0.28,0.33)
+clearance(stand,rail)
+clearance(stand,shelf)
+clearance(shelf,left)
+clearance(shelf,right)
+clearance(shelf,band)
+clearance(stand,band)
+

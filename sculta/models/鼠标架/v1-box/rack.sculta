@@ -1,0 +1,25 @@
+units("mm")
+# Dimensions in mm. Front is -Y. Board starts at Y=0.
+thick = 2
+pitch = 32
+gap = thick+0.45
+w = 70
+depth = 45
+# Rounded back with capsule window
+_back = box(w+6,109,5) | bevel(vertical,11,8) | rot(90,0,0) | move(0,-2.5,55.5)
+_slot = box(44,31,14) | bevel(vertical,14,8) | rot(90,0,0) | move(0,-2,83)
+_plate = _back | cut(_slot)
+# Soft shell with a scalloped thumb cut
+_shell = box(w+8,depth+9,57,z0=0) | bevel(vertical,14,8) | bevel(bottom_rim,4,5) | bevel(top_rim,1.5,3) | move(0,-(depth+9)/2-0.2,0)
+_bowl = box(w,depth,70,z0=5) | bevel(vertical,10,8) | bevel(bottom_rim,3,4) | move(0,-5-depth/2,0)
+_scoop = cyl(42,depth+4,axis=y,segs=96) | move(0,-depth-7,77)
+_drain = box(38,12,14) | bevel(vertical,5.9,8) | move(0,-27,2)
+_holder = _shell | cut(_bowl) | cut(_scoop) | cut(_drain) | add(_plate)
+# 5.3 mm mushroom buttons. Neck centre is 0.8 mm above head centre.
+_neck = cyl(1.8,gap+2,axis=y,segs=48) | move(0,gap/2,0.8)
+_head = cyl(2.65,2.6,axis=y,segs=48) | move(0,gap+1.3,0)
+_pin = _neck | add(_head)
+_part = _holder | add(_pin,at=[(-pitch,0,29),(pitch,0,29),(-pitch,0,29+2*pitch),(pitch,0,29+2*pitch)])
+rack = _part | mat("Porcelain",color=(0.82,0.76,0.65),roughness=0.66)
+
+
