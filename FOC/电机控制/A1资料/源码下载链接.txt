@@ -1,0 +1,3 @@
+【一定要先看开箱说明】
+直接下载链接：https://gitee.com/best_pureer/stm32_foc/repository/archive/main.zip
+git仓库地址：https://gitee.com/best_pureer/stm32_foc
