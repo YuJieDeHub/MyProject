@@ -1,0 +1,36 @@
+.\objects\simplefoc.o: System\SimpleFOC.c
+.\objects\simplefoc.o: .\Start\stm32f10x.h
+.\objects\simplefoc.o: .\Start\core_cm3.h
+.\objects\simplefoc.o: D:\Program Files (x86)\Keil5 MDK\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\simplefoc.o: .\Start\system_stm32f10x.h
+.\objects\simplefoc.o: .\User\stm32f10x_conf.h
+.\objects\simplefoc.o: .\Library\stm32f10x_adc.h
+.\objects\simplefoc.o: .\Start\stm32f10x.h
+.\objects\simplefoc.o: .\Library\stm32f10x_bkp.h
+.\objects\simplefoc.o: .\Library\stm32f10x_can.h
+.\objects\simplefoc.o: .\Library\stm32f10x_cec.h
+.\objects\simplefoc.o: .\Library\stm32f10x_crc.h
+.\objects\simplefoc.o: .\Library\stm32f10x_dac.h
+.\objects\simplefoc.o: .\Library\stm32f10x_dbgmcu.h
+.\objects\simplefoc.o: .\Library\stm32f10x_dma.h
+.\objects\simplefoc.o: .\Library\stm32f10x_exti.h
+.\objects\simplefoc.o: .\Library\stm32f10x_flash.h
+.\objects\simplefoc.o: .\Library\stm32f10x_fsmc.h
+.\objects\simplefoc.o: .\Library\stm32f10x_gpio.h
+.\objects\simplefoc.o: .\Library\stm32f10x_i2c.h
+.\objects\simplefoc.o: .\Library\stm32f10x_iwdg.h
+.\objects\simplefoc.o: .\Library\stm32f10x_pwr.h
+.\objects\simplefoc.o: .\Library\stm32f10x_rcc.h
+.\objects\simplefoc.o: .\Library\stm32f10x_rtc.h
+.\objects\simplefoc.o: .\Library\stm32f10x_sdio.h
+.\objects\simplefoc.o: .\Library\stm32f10x_spi.h
+.\objects\simplefoc.o: .\Library\stm32f10x_tim.h
+.\objects\simplefoc.o: .\Library\stm32f10x_usart.h
+.\objects\simplefoc.o: .\Library\stm32f10x_wwdg.h
+.\objects\simplefoc.o: .\Library\misc.h
+.\objects\simplefoc.o: System\SimpleFOC.h
+.\objects\simplefoc.o: System\Timer.h
+.\objects\simplefoc.o: .\Hardware\Encoder.h
+.\objects\simplefoc.o: .\Hardware\AD.h
+.\objects\simplefoc.o: .\Hardware\Serial.h
+.\objects\simplefoc.o: D:\Program Files (x86)\Keil5 MDK\ARM\ARMCC\Bin\..\include\stdio.h
